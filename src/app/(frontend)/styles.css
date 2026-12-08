@@ -136,6 +136,58 @@
   }
 }
 
+.timeline-stop {
+  position: relative;
+  min-height: 110svh;
+  padding-top: 2svh;
+}
+
+.timeline-stop.is-first {
+  min-height: 170svh;
+  padding-top: 0;
+}
+
+.title-scope {
+  min-height: 30svh;
+}
+
+.timeline-stop.has-gap {
+  margin-bottom: 100svh;
+}
+
+.sticky-card {
+  position: sticky;
+  top: 24svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms ease-out;
+}
+
+@media (min-width: 640px) {
+  .sticky-card {
+    top: 30svh;
+  }
+}
+
+.timeline-stop.is-first .sticky-card,
+.timeline-stop.revealed .sticky-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 .hero-main-title {
   color: var(--color-coral);
 }

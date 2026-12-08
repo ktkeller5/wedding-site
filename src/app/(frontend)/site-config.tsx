@@ -114,7 +114,7 @@ export const content = {
   hero: {
     title: 'Meet us in Montecito',
     date: '7.31.2027',
-    body: 'We are thrilled to welcome you to our wedding weekend in our happy place: Santa Barbara, CA. If you are reading this, know that you mean the world to us. We will keep this page updated so check back in with any questions!',
+    body: 'We are thrilled to welcome you to our wedding weekend in our happy place: Santa Barbara, CA. We can\'t wait to celebrate with all our favorite people!',
     signature: '— Katie & Ionel',
     rsvpButton: 'RSVP',
     photoAlt: 'Katie and Ionel embracing by the Santa Barbara coast',
@@ -132,24 +132,42 @@ export const content = {
     sectionId: 'weekend',
     eyebrow: 'Three days, one big celebration',
     title: 'Weekend Plan',
-    mapAlt:
-      'Watercolor map of Santa Barbara and Montecito showing the wedding weekend venues',
-    schedule: [
+    timeline: [
       {
+        image: '/images/hodges-transparent.png',
+        imageAlt: "Illustration of the Kellers' house on Hodges Lane",
         day: 'Friday',
         date: 'July 30, 2027',
-        detail: "Welcome party at the Kellers' house on Hodges Lane",
+        location: 'Welcome at Hodges Lane',
+        detail:
+          "Kick things off with a casual welcome party at the Kellers' house on Hodges Lane — cocktails, bites, and a chance to say hi before the big day.",
       },
       {
+        image: '/images/allsaints-transparent.png',
+        imageAlt: 'Illustration of All Saints by the Sea Episcopal Church',
         day: 'Saturday',
         date: 'July 31, 2027',
+        location: 'Ceremony at All Saints by the Sea',
         detail:
-          'Ceremony at All Saints by the Sea, followed by reception at Birnam Wood Golf Club',
+          'Our ceremony will take place at All Saints by the Sea, a historic chapel just steps from the coast in Montecito.',
       },
       {
+        image: '/images/birnamwood-transparent.png',
+        imageAlt: 'Illustration of Birnam Wood Golf Club',
+        day: 'Saturday',
+        date: 'July 31, 2027',
+        location: 'Reception at Birnam Wood',
+        detail:
+          'Cocktails, dinner, and dancing at Birnam Wood Golf Club — the heart of our celebration.',
+      },
+      {
+        image: '/images/paloma-transparent.png',
+        imageAlt: 'Illustration of La Paloma Café',
         day: 'Sunday',
         date: 'August 1, 2027',
-        detail: 'Brunch at La Paloma Café',
+        location: 'Brunch at La Paloma Café',
+        detail:
+          'A relaxed farewell brunch at La Paloma Café before we all head home.',
       },
     ],
   },
@@ -166,7 +184,7 @@ export const content = {
           recommend getting a jump on hotel booking as soon as possible. Katie and Ionel will be
           staying at{' '}
           <a
-            href="https://santabarbarainn.com/"
+            href="https://www.santabarbarainn.com/"
             target="_blank"
             rel="noreferrer"
             className="font-semibold text-[var(--color-fuchsia)] underline underline-offset-4"
@@ -182,7 +200,7 @@ export const content = {
         <>
           Another great option (adjacent to Santa Barbara Inn) is{' '}
           <a
-            href="https://www.hyatt.com/en-US/hotel/california/mar-monte-hotel/sbaub"
+            href="https://marmontehotel.com/"
             target="_blank"
             rel="noreferrer"
             className="font-semibold text-[var(--color-fuchsia)] underline underline-offset-4"
@@ -202,6 +220,11 @@ export const content = {
         </>
       ),
     ] as ReactNode[],
+    hotelButtons: [
+      { label: 'SB Inn Website', href: 'https://www.santabarbarainn.com/' },
+      { label: 'Mar Monte Website', href: 'https://marmontehotel.com/' },
+      { label: 'Hotel Californian Website', href: 'https://www.hotelcalifornian.com/' },
+    ],
   },
 
   // FAQ

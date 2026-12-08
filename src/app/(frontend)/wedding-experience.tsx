@@ -41,6 +41,23 @@ export default function WeddingExperience() {
   }, [menuOpen, rsvpOpen, unlocked])
 
   useEffect(() => {
+    if (!unlocked) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed')
+            observer.unobserve(entry.target)
+          }
+        }
+      },
+      { threshold: 0.25, rootMargin: '0px 0px -8% 0px' },
+    )
+    for (const el of document.querySelectorAll('.timeline-stop')) observer.observe(el)
+    return () => observer.disconnect()
+  }, [unlocked])
+
+  useEffect(() => {
     const sections = [heroRef, weekendRef, stayRef, faqRef]
     let animationFrame = 0
     const update = () => {
@@ -240,32 +257,51 @@ export default function WeddingExperience() {
               backgroundPosition: 'center',
             }}
           >
-            <div className="px-5 pt-[10svh] pb-6 text-center sm:px-10 sm:pt-[11svh] sm:pb-8">
-              <div className="mx-auto w-full max-w-4xl">
-                <p className={textStyles.sectionEyebrow}>{content.weekend.eyebrow}</p>
-                <h2 className={textStyles.weekendTitle}>{content.weekend.title}</h2>
-                <div className="mx-auto mt-6 grid max-w-4xl grid-cols-3 gap-3 sm:mt-8 sm:gap-10">
-                  {content.weekend.schedule.map((item) => (
-                    <div key={item.day} className="text-center">
-                      <p className="text-xs font-semibold text-[var(--color-earth)] sm:text-sm">
-                        {item.day}, {item.date}
-                      </p>
-                      <p className="mt-1.5 text-[0.7rem] leading-snug text-[var(--color-earth)]/80 sm:mt-2 sm:text-sm sm:leading-relaxed">
-                        {item.detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <Image
-              src="/images/croppedimage.jpg"
-              alt={content.weekend.mapAlt}
-              width={1536}
-              height={1024}
-              sizes="100vw"
-              className="block h-auto w-full"
+            <div
+              className="pointer-events-none absolute inset-0 bg-[var(--color-cream)]/60"
+              aria-hidden="true"
             />
+
+            <div className="relative pb-[18svh] sm:pb-[22svh]">
+              {content.weekend.timeline.map((stop, index) => (
+                <div
+                  key={stop.location}
+                  className={`timeline-stop relative${index === 0 ? ' is-first' : ''}${index < content.weekend.timeline.length - 1 ? ' has-gap' : ''}`}
+                >
+                  {index === 0 && (
+                    <div className="title-scope relative">
+                      <div className="sticky top-0 z-20 pt-20 pb-2 text-center sm:pt-24">
+                        <div className="mx-auto max-w-4xl px-5">
+                          <p className={textStyles.sectionEyebrow}>{content.weekend.eyebrow}</p>
+                          <h2 className={textStyles.weekendTitle}>{content.weekend.title}</h2>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  <div className="sticky-card mx-auto w-full max-w-md px-5 text-center sm:max-w-xl">
+                    <div className="mx-auto w-48 sm:w-64">
+                      <Image
+                        src={stop.image}
+                        alt={stop.imageAlt}
+                        width={620}
+                        height={475}
+                        sizes="(min-width: 640px) 256px, 192px"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                    <p className="mt-5 text-xs uppercase tracking-[0.25em] text-[var(--color-sage)] sm:text-sm">
+                      {stop.day} · {stop.date}
+                    </p>
+                    <h3 className="font-script mt-1 text-4xl text-[var(--color-orange)] sm:text-5xl">
+                      {stop.location}
+                    </h3>
+                    <p className="mx-auto mt-3 max-w-sm text-base leading-7 text-[var(--color-earth)]/80 sm:text-lg">
+                      {stop.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
 
           <section
@@ -285,6 +321,19 @@ export default function WeddingExperience() {
                       <p key={index} className={textStyles.stayBody}>
                         {paragraph}
                       </p>
+                    ))}
+                  </div>
+                  <div className="section-body-motion mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+                    {content.accommodations.hotelButtons.map((btn) => (
+                      <a
+                        key={btn.href}
+                        href={btn.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex flex-1 items-center justify-center rounded-full bg-[var(--color-fuchsia)] px-6 py-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:-translate-y-0.5 hover:bg-[var(--color-orange)]"
+                      >
+                        {btn.label}
+                      </a>
                     ))}
                   </div>
                 </div>
