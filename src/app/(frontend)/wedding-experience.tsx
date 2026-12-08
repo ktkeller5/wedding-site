@@ -231,7 +231,7 @@ export default function WeddingExperience() {
                 <p className={textStyles.heroDate}>{content.hero.date}</p>
               </div>
 
-              <div className="hero-copy-motion pointer-events-auto absolute inset-x-0 top-[45svh] z-20 mx-auto max-w-5xl px-4 sm:top-[66svh] sm:px-8">
+              <div className="hero-copy-motion pointer-events-auto absolute inset-x-0 bottom-[8svh] z-20 mx-auto max-w-5xl px-4 sm:bottom-[10svh] sm:px-8">
                 <div className="bg-white/60 px-6 py-5 text-[var(--color-fuchsia)] sm:px-10 sm:py-6">
                   <p className={textStyles.heroBody}>{content.hero.body}</p>
                   <div className="mt-4 flex flex-col items-center gap-3 sm:mt-3 sm:flex-row sm:justify-center sm:gap-10">
@@ -307,10 +307,10 @@ export default function WeddingExperience() {
           <section
             ref={stayRef}
             id={content.accommodations.sectionId}
-            className="relative min-h-[200svh]"
+            className="relative sm:min-h-[200svh]"
           >
-            <div className="stripe-soft sticky top-0 h-[100svh] overflow-hidden">
-              <div className="mx-auto flex h-full max-w-6xl flex-col justify-center px-5 sm:px-10">
+            <div className="stripe-soft sm:sticky sm:top-0 sm:h-[100svh] sm:overflow-hidden">
+              <div className="mx-auto flex max-w-6xl flex-col px-5 py-[14svh] sm:h-full sm:justify-center sm:px-10 sm:py-0">
                 <div className="max-w-3xl">
                   <div className="section-title-motion">
                     <p className={textStyles.sectionEyebrow}>{content.accommodations.eyebrow}</p>
@@ -637,7 +637,10 @@ function RsvpModal({ onClose }: { onClose: () => void }) {
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <label>
-                <span className="text-sm">{content.rsvp.nameLabel}</span>
+                <span className="text-sm">
+                  {content.rsvp.nameLabel}{' '}
+                  <span className="text-[var(--color-earth)]/50">{content.rsvp.nameHint}</span>
+                </span>
                 <input
                   value={name}
                   onChange={(event) => setName(event.target.value)}

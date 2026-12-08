@@ -136,6 +136,13 @@
   }
 }
 
+@media (max-width: 639px) {
+  .section-title-motion,
+  .section-body-motion {
+    transform: none;
+  }
+}
+
 .timeline-stop {
   position: relative;
   min-height: 110svh;
@@ -152,7 +159,7 @@
 }
 
 .timeline-stop.has-gap {
-  margin-bottom: 100svh;
+  margin-bottom: 30svh;
 }
 
 .sticky-card {
