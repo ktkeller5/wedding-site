@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { ArrowRight, Check, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Menu, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FormEvent, type SVGProps } from 'react'
 import { content, textStyles, type EventKey } from './site-config'
 
@@ -26,6 +26,7 @@ export default function WeddingExperience() {
   const [passwordError, setPasswordError] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const [rsvpOpen, setRsvpOpen] = useState(false)
+  const [galleryIndex, setGalleryIndex] = useState<number | null>(null)
   const [overHero, setOverHero] = useState(true)
 
   useEffect(() => {
@@ -34,11 +35,12 @@ export default function WeddingExperience() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen || rsvpOpen || !unlocked ? 'hidden' : ''
+    document.body.style.overflow =
+      menuOpen || rsvpOpen || galleryIndex !== null || !unlocked ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
     }
-  }, [menuOpen, rsvpOpen, unlocked])
+  }, [menuOpen, rsvpOpen, galleryIndex, unlocked])
 
   useEffect(() => {
     if (!unlocked) return
@@ -107,9 +109,8 @@ export default function WeddingExperience() {
       }
       const el = document.getElementById(id)
       if (!el) return
-      const fullScrollOffset = Math.max(0, el.offsetHeight - window.innerHeight)
       window.scrollTo({
-        top: el.offsetTop + fullScrollOffset,
+        top: el.offsetTop,
         behavior: 'smooth',
       })
     }, 50)
@@ -344,10 +345,10 @@ export default function WeddingExperience() {
           <section
             ref={faqRef}
             id={content.faq.sectionId}
-            className="relative min-h-[200svh]"
+            className="relative"
           >
-            <div className="sticky top-0 h-[100svh] overflow-hidden bg-[var(--color-cream)]">
-              <div className="mx-auto grid h-full max-w-6xl content-center gap-10 px-5 sm:px-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14">
+            <div className="bg-[var(--color-cream)] py-[14svh] sm:py-[18svh]">
+              <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14">
                 <div>
                   <div className="section-title-motion">
                     <p className={textStyles.sectionEyebrow}>{content.faq.eyebrow}</p>
@@ -368,6 +369,62 @@ export default function WeddingExperience() {
                   ))}
                 </div>
               </div>
+            </div>
+          </section>
+          <section
+            id={content.gallery.sectionId}
+            className="relative bg-[var(--color-cream)]"
+          >
+            <div className="relative min-h-[40svh]">
+              <div className="sticky top-0 z-10 bg-[var(--color-cream)] pt-24 pb-6 text-center sm:pt-28 sm:pb-8">
+                <div className="mx-auto max-w-6xl px-5 sm:px-10">
+                  <p className={textStyles.sectionEyebrow}>{content.gallery.eyebrow}</p>
+                  <h2 className="font-script mt-3 text-5xl text-[var(--color-orange)] sm:text-7xl">
+                    {content.gallery.title}
+                  </h2>
+                </div>
+              </div>
+            </div>
+            <div className="mx-auto max-w-6xl px-5 pb-[14svh] sm:px-10 sm:pb-[18svh]">
+              <ul className="grid grid-cols-3 gap-2 sm:gap-4">
+                {content.gallery.items.map((item, index) => (
+                  <li key={item.src}>
+                    <button
+                      type="button"
+                      onClick={() => setGalleryIndex(index)}
+                      className="group relative block aspect-square w-full overflow-hidden rounded-xl bg-[var(--color-beige)]"
+                      aria-label={`Open ${'type' in item && item.type === 'video' ? 'video' : 'photo'} ${index + 1}`}
+                    >
+                      {'type' in item && item.type === 'video' ? (
+                        <>
+                          <video
+                            src={item.src}
+                            preload="metadata"
+                            muted
+                            playsInline
+                            className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                          />
+                          <div className="pointer-events-none absolute inset-0 grid place-items-center bg-black/25">
+                            <div className="grid size-14 place-items-center rounded-full bg-white/90 text-[var(--color-earth)] shadow-lg">
+                              <svg viewBox="0 0 24 24" className="h-6 w-6 translate-x-0.5" fill="currentColor" aria-hidden="true">
+                                <path d="M8 5v14l11-7z" />
+                              </svg>
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <Image
+                          src={item.src}
+                          alt={item.alt}
+                          fill
+                          sizes="(min-width: 640px) 25vw, 33vw"
+                          className="object-cover transition duration-300 group-hover:scale-105"
+                        />
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         </main>
@@ -429,6 +486,23 @@ export default function WeddingExperience() {
       )}
 
       {rsvpOpen && <RsvpModal onClose={() => setRsvpOpen(false)} />}
+
+      {galleryIndex !== null && (
+        <GalleryLightbox
+          index={galleryIndex}
+          onClose={() => setGalleryIndex(null)}
+          onPrev={() =>
+            setGalleryIndex((i) =>
+              i === null ? null : (i - 1 + content.gallery.items.length) % content.gallery.items.length,
+            )
+          }
+          onNext={() =>
+            setGalleryIndex((i) =>
+              i === null ? null : (i + 1) % content.gallery.items.length,
+            )
+          }
+        />
+      )}
     </>
   )
 }
@@ -522,6 +596,105 @@ function FaqItem({
         className="max-w-2xl pb-7 leading-7 text-[var(--color-earth)]/70"
       >
         {answer}
+      </div>
+    </div>
+  )
+}
+
+function GalleryLightbox({
+  index,
+  onClose,
+  onPrev,
+  onNext,
+}: {
+  index: number
+  onClose: () => void
+  onPrev: () => void
+  onNext: () => void
+}) {
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const current = content.gallery.items[index]
+  const total = content.gallery.items.length
+
+  useEffect(() => {
+    closeRef.current?.focus()
+  }, [index])
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+      else if (event.key === 'ArrowLeft') onPrev()
+      else if (event.key === 'ArrowRight') onNext()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose, onPrev, onNext])
+
+  return (
+    <div className="fixed inset-0 z-[95] overflow-y-auto">
+      <div
+        onClick={onClose}
+        aria-hidden="true"
+        className="fixed inset-0 cursor-default bg-black/85"
+      />
+      <div
+        className="pointer-events-none relative mx-auto flex min-h-full max-w-5xl flex-col p-4 sm:p-10"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Photo viewer"
+      >
+        <div className="pointer-events-none flex items-center justify-between text-white">
+          <span className="pointer-events-none text-xs uppercase tracking-[0.3em] text-white/80">
+            {index + 1} / {total}
+          </span>
+          <button
+            ref={closeRef}
+            onClick={onClose}
+            className="pointer-events-auto grid size-11 place-items-center rounded-full border border-white/50 bg-white/10 backdrop-blur-sm transition hover:bg-white hover:text-[var(--color-earth)]"
+            aria-label={content.gallery.closeAria}
+          >
+            <X size={18} />
+          </button>
+        </div>
+        <div className="pointer-events-none mt-4 flex items-center justify-center sm:mt-6">
+          {'type' in current && current.type === 'video' ? (
+            <video
+              key={current.src}
+              src={current.src}
+              controls
+              autoPlay
+              muted
+              playsInline
+              className="pointer-events-auto max-h-[60svh] max-w-full sm:max-h-[70svh]"
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={current.src}
+              alt={current.alt}
+              className="pointer-events-auto max-h-[60svh] max-w-full object-contain sm:max-h-[70svh]"
+            />
+          )}
+        </div>
+        <p className="pointer-events-auto mt-6 text-center text-base leading-7 text-white sm:text-lg">
+          {current.caption}
+        </p>
+        <div className="pointer-events-none mt-6 flex items-center justify-center gap-4 pb-6">
+          <button
+            onClick={onPrev}
+            className="pointer-events-auto grid size-12 place-items-center rounded-full border border-white/50 bg-white/10 text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--color-earth)]"
+            aria-label={content.gallery.prevAria}
+          >
+            <ChevronLeft size={22} />
+          </button>
+          <button
+            onClick={onNext}
+            className="pointer-events-auto grid size-12 place-items-center rounded-full border border-white/50 bg-white/10 text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--color-earth)]"
+            aria-label={content.gallery.nextAria}
+          >
+            <ChevronRight size={22} />
+          </button>
+        </div>
       </div>
     </div>
   )

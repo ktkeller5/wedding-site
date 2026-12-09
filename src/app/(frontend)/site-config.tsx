@@ -105,7 +105,7 @@ export const content = {
     title: 'Meet us in Montecito',
     passwordLabel: 'Enter the password to get started:',
     passwordPlaceholder: 'Password',
-    wrongPasswordMessage: 'Oops! Check your email for the password',
+    wrongPasswordMessage: 'Oops! Check your Save the Date for the password',
     headerLeft: 'Katie & Ionel',
     headerRight: '7.31.2027',
   },
@@ -114,7 +114,7 @@ export const content = {
   hero: {
     title: 'Meet us in Montecito',
     date: '7.31.2027',
-    body: 'We are thrilled to welcome you to our wedding weekend in our happy place: Santa Barbara, CA. We can\'t wait to celebrate with all our favorite people!',
+    body: 'We are thrilled to welcome you to our wedding weekend in our happy place! Montecito and the broader Santa Barbara region are so special to us and our families. We can\'t wait to share it with all our favorite people!',
     signature: '— Katie & Ionel',
     rsvpButton: 'RSVP',
     photoAlt: 'Katie and Ionel embracing by the Santa Barbara coast',
@@ -140,16 +140,16 @@ export const content = {
         date: 'July 30, 2027',
         location: 'Welcome at Hodges Lane',
         detail:
-          "Kick things off with a casual welcome party at the Kellers' house on Hodges Lane — cocktails, bites, and a chance to say hi before the big day.",
+          "Kick things off with a welcome party at the Kellers' house nestled between the ocean and the Santa Ynez mountains.",
       },
       {
         image: '/images/allsaints-transparent.png',
         imageAlt: 'Illustration of All Saints by the Sea Episcopal Church',
         day: 'Saturday',
         date: 'July 31, 2027',
-        location: 'Ceremony at All Saints by the Sea',
+        location: 'Ceremony at All Saints by-the-Sea',
         detail:
-          'Our ceremony will take place at All Saints by the Sea, a historic chapel just steps from the coast in Montecito.',
+          'Our ceremony will take place at All Saints by-the-Sea, a historic chapel just steps from the coast in Montecito.',
       },
       {
         image: '/images/birnamwood-transparent.png',
@@ -165,9 +165,9 @@ export const content = {
         imageAlt: 'Illustration of La Paloma Café',
         day: 'Sunday',
         date: 'August 1, 2027',
-        location: 'Brunch at La Paloma Café',
+        location: 'Brunch at Paloma',
         detail:
-          'A relaxed farewell brunch at La Paloma Café before we all head home.',
+          'A relaxed farewell brunch in downtown Santa Barbara before we all head home.',
       },
     ],
   },
@@ -181,7 +181,7 @@ export const content = {
       (
         <>
           Hotels in Santa Barbara tend to get expensive during wedding season, so we highly
-          recommend getting a jump on hotel booking as soon as possible. Katie and Ionel will be
+          recommend booking hotels as soon as possible. Katie and Ionel will be
           staying at{' '}
           <a
             href="https://www.santabarbarainn.com/"
@@ -191,9 +191,7 @@ export const content = {
           >
             Santa Barbara Inn
           </a>{' '}
-          and would love to invite our guests to book there as well. After a <em>lot</em> of
-          research, we think this hotel does the best job of balancing quality, location, and
-          price.
+          and would love to invite our guests to book there as well. 
         </>
       ),
       (
@@ -216,12 +214,12 @@ export const content = {
           >
             Hotel Californian
           </a>{' '}
-          in the Funk Zone for a top-tier experience.
+          in the Funk Zone district of downtown Santa Barbara for a top-tier experience.
         </>
       ),
     ] as ReactNode[],
     hotelButtons: [
-      { label: 'SB Inn Website', href: 'https://www.santabarbarainn.com/' },
+      { label: 'Santa Barbara Inn Website', href: 'https://www.santabarbarainn.com/' },
       { label: 'Mar Monte Website', href: 'https://marmontehotel.com/' },
       { label: 'Hotel Californian Website', href: 'https://www.hotelcalifornian.com/' },
     ],
@@ -234,17 +232,30 @@ export const content = {
     title: 'FAQ',
     description: "We'll keep this page updated as the weekend gets closer.",
     items: [
+      
       {
-        question: 'What is the dress code for the wedding?',
-        answer:
-          'Summer Formal — long dresses and suits are appropriate. Tuxes are not necessary.' as ReactNode,
-      },
-      {
-        question: 'How should I get to Santa Barbara?',
+        question: 'Why Montecito?',
         answer: (
           <>
-            Santa Barbara is a ~5 hour drive from the Bay Area and a ~2 hour drive from LA, so
-            driving is a great option for our California-based guests. Otherwise, we recommend
+            Montecito and the broader Santa Barbara region has been the Kellers&rsquo; go-to vacation spot for as long as Katie and her sister, Kendall, can remember. In 2018, Kendall started school at UCSB, cementing Santa Barbara as a core tenet of the Kellers&rsquo; lives. During COVID, the Kellers (and Katie&rsquo;s new French-Romanian boyfriend) spent lots of time with Kendall in Montecito, working remotely together at the Kellers&rsquo; new beach house while classes and offices were closed. Today, Montecito remains our favorite place to breathe, enjoy the sunshine, and spend quality time together as a growing family.
+            <br />
+            <br />
+            You can get a taste of our memories in Montecito thus far{' '}
+            <a
+              href="#gallery"
+              className="font-semibold text-[var(--color-fuchsia)] underline underline-offset-4"
+            >
+              here
+            </a>
+            . We can&rsquo;t wait to make more with you all!
+          </>
+        ) as ReactNode,
+      },
+      {
+        question: 'How should I get there?',
+        answer: (
+          <>
+            For out of town guests, we recommend
             flying into{' '}
             <a
               href="https://flysba.com/"
@@ -273,10 +284,133 @@ export const content = {
             >
               Santa Barbara Airbus
             </a>{' '}
-            shared van service.
+            shared van service. 
+
+            <br />
+            <br />
+
+            <span className="font-semibold">Some additional info on SBA:</span>  While this airport is adorable, it is a small regional airport, which requires some extra planning! Bay Area guests can fly directly on United out of SFO, or on Southwest out of Oakland. Out-of-state guests can connect through hubs like Denver, Phoenix, Chicago, Dallas, etc. on many major airlines. Flights are prone to delays, so be sure to build buffer into your schedule. Limited car rentals are available at SBA, so be sure to book ahead of time if you're interested! 
+            <br />
+            <br />
+            Our California-based guests also welcome to drive: the drive takes ~5 hours from the Bay Area, and ~2 hours from LA.
           </>
         ) as ReactNode,
       },
+      {
+        question: 'What should I wear?',
+        answer:
+          'The dress code for the wedding is Summer Formal — long dresses and suits are appropriate. The California coast is cool in the evenings, even in the summer, so bring layers for the whole trip! Our welcome party and parts of the reception will be outside.' as ReactNode,
+      },
+      {
+        question: 'I\'m making a trip out of the wedding! Any recommendations?',
+        answer: (
+          <>
+            Montecito and Santa Barbara have an incredible food scene. Some of our favorites are below. Make sure to make reservations well in advance!
+            <ul className="mt-4 ml-5 list-disc space-y-2">
+              <li>
+                <a
+                  href="https://www.trelunesb.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  Tre Lune
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://luckys-steakhouse.com/menus/montecito/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  Lucky&rsquo;s
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.cadariorestaurants.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  Ca&rsquo;Dario
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.montessb.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  Monte&rsquo;s
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.loquitasb.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  Loquita
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.clarksoysterbar.com/locations/montecito"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  Clark&rsquo;s Oyster Bar
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.thelarksb.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  The Lark
+                </a>
+              </li>
+            </ul>
+            <p className="mt-6">
+              To enjoy the nature, we also recommend a visit to Butterfly Beach or a hike up to Inspiration Point.
+            </p>
+          </>
+        ) as ReactNode,
+      },
+    ],
+  },
+
+  // Gallery — "Montecito Through the Years"
+  gallery: {
+    sectionId: 'gallery',
+    eyebrow: 'Memories we\'ve made',
+    title: 'Montecito Through the Years',
+    closeAria: 'Close photo',
+    prevAria: 'Previous photo',
+    nextAria: 'Next photo',
+    items: [
+      { src: '/images/sb-through-the-years/1 IMG_1902.png', alt: 'Montecito memory', caption: 'Katie and Kendall, Butterfly Beach, 2018' },
+      { src: '/images/sb-through-the-years/2 E53E89C2-062C-43FA-B46E-681E16B3B6DC.png', alt: 'Montecito memory', caption: 'Butterfly Beach, 2020. Our first Santa Barbara picture together.' },
+      { src: '/images/sb-through-the-years/3 IMG_1182.png', alt: 'Montecito memory', caption: 'Butterfly Beach, 2016. We wanted this to go viral on Tumblr.' },
+      { src: '/images/sb-through-the-years/4 IMG_2921.png', alt: 'Montecito memory', caption: 'Kendall\'s UCSB graduation, 2022. Go Gauchos! 🤠' },
+      { src: '/images/sb-through-the-years/5 IMG_8840.png', alt: 'Montecito memory', caption: 'Katie and Ionel\'s one-year dating anniversary: wine tasting in Santa Maria' },
+      { src: '/images/sb-through-the-years/6 IMG_7789.png', alt: 'Montecito memory', caption: 'Our first New Year\'s Eve at Birnam Wood!' },
+      { src: '/images/sb-through-the-years/7 IMG_0546.png', alt: 'Montecito memory', caption: 'Hot Springs Trail with Josh and Alexa' },
+      { src: '/images/sb-through-the-years/8 caroline and Adair.png', alt: 'Montecito memory', caption: 'Happy birthday, Adair and Caroline!' },
+      { src: '/images/sb-through-the-years/9 IMG_5171.png', alt: 'Montecito memory', caption: 'Cheers, McKenzie and Jenny!' },
+      { src: '/images/sb-through-the-years/10 IMG_3184.png', alt: 'Montecito memory', caption: 'Lily loves the sand. The ocean, not so much.' },
+      { src: '/images/sb-through-the-years/11 IMG_9013.png', alt: 'Montecito memory', caption: 'Santa Barbara Botanic Garden with Claudia and Caroline, 2020' },
+      { src: '/images/sb-through-the-years/IMG_9062.mov', alt: 'Montecito memory', caption: '13.1: Done! Shoreline Half Marathon, 2026', type: 'video' as const },
+      { src: '/images/sb-through-the-years/13 family plus sami and chris.png', alt: 'Montecito memory', caption: 'Happy hour with Sami and Chris' },
+      { src: '/images/sb-through-the-years/14 WFH.png', alt: 'Montecito memory', caption: 'WFB: Work From Beach (2020)' },
+      { src: '/images/sb-through-the-years/15 ice cream.png', alt: 'Montecito memory', caption: 'Ice cream at Rori\'s, 2020' },
     ],
   },
 
@@ -295,6 +429,7 @@ export const content = {
       { id: 'weekend', label: 'Weekend Plan' },
       { id: 'stay', label: 'Accommodations' },
       { id: 'faq', label: 'FAQ' },
+      { id: 'gallery', label: 'Montecito Memories' },
     ],
   },
 
@@ -325,19 +460,19 @@ export const content = {
         key: 'welcome' as EventKey,
         label: 'Welcome Party',
         date: 'Friday, July 30, 2027',
-        location: "The Kellers' house on Hodges Lane",
+        location: "The Kellers' house in Montecito",
       },
       {
         key: 'wedding' as EventKey,
         label: 'Ceremony & Reception',
         date: 'Saturday, July 31, 2027',
-        location: 'All Saints by the Sea → Birnam Wood Golf Club',
+        location: 'All Saints by the Sea and Birnam Wood Golf Club',
       },
       {
         key: 'brunch' as EventKey,
         label: 'Farewell Brunch',
         date: 'Sunday, August 1, 2027',
-        location: 'La Paloma Café',
+        location: 'Paloma, downtown Santa Barbara',
       },
     ],
   },
