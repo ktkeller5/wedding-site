@@ -364,7 +364,7 @@ export default function WeddingExperience() {
                       key={item.question}
                       question={item.question}
                       answer={item.answer}
-                      open={index === 0}
+                      open={false}
                     />
                   ))}
                 </div>
