@@ -457,6 +457,8 @@ export const content = {
     successHeading: 'We got it!',
     successBody:
       "Your RSVP has been saved. We can't wait to celebrate with you in Montecito.",
+    successHeadingDecline: "We'll miss you!",
+    successBodyDecline: 'Your RSVP has been saved. Thank you for letting us know!',
     successCloseButton: 'Close',
     validationName: 'Please enter your name.',
     validationEmail: 'Please enter a valid email address.',

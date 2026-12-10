@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Menu, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Heart, Menu, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FormEvent, type SVGProps } from 'react'
 import { content, textStyles, type EventKey } from './site-config'
 
@@ -795,14 +795,20 @@ function RsvpModal({ onClose }: { onClose: () => void }) {
         {status === 'success' ? (
           <div className="grid min-h-[60vh] place-items-center text-center">
             <div>
-              <div className="mx-auto grid size-16 place-items-center rounded-full bg-[var(--color-sage)] text-white">
-                <Check size={28} />
-              </div>
+              {attending === false ? (
+                <div className="mx-auto grid size-16 place-items-center rounded-full bg-[var(--color-fuchsia)] text-white">
+                  <Heart size={28} fill="currentColor" />
+                </div>
+              ) : (
+                <div className="mx-auto grid size-16 place-items-center rounded-full bg-[var(--color-sage)] text-white">
+                  <Check size={28} />
+                </div>
+              )}
               <h2 id="rsvp-title" className="font-script mt-6 text-7xl text-[var(--color-fuchsia)]">
-                {content.rsvp.successHeading}
+                {attending === false ? content.rsvp.successHeadingDecline : content.rsvp.successHeading}
               </h2>
               <p className="mx-auto mt-4 max-w-md leading-7 text-[var(--color-earth)]/75">
-                {content.rsvp.successBody}
+                {attending === false ? content.rsvp.successBodyDecline : content.rsvp.successBody}
               </p>
               <button onClick={onClose} className="primary-button mx-auto mt-8">
                 {content.rsvp.successCloseButton}
