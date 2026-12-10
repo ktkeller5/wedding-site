@@ -704,12 +704,15 @@ function RsvpModal({ onClose }: { onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [attending, setAttending] = useState<boolean | null>(null)
   const [choices, setChoices] = useState<EventChoices>({
     welcome: false,
     wedding: false,
     brunch: false,
   })
   const [notes, setNotes] = useState('')
+  const [declineMessage, setDeclineMessage] = useState('')
+  const [step, setStep] = useState<1 | 2>(1)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle')
   const [message, setMessage] = useState('')
 
@@ -728,6 +731,15 @@ function RsvpModal({ onClose }: { onClose: () => void }) {
       setMessage(content.rsvp.validationEmail)
       return
     }
+    if (attending === null) {
+      setMessage(content.rsvp.validationAttending)
+      return
+    }
+    if (step === 1) {
+      setMessage('')
+      setStep(2)
+      return
+    }
     setStatus('submitting')
     setMessage('')
     try {
@@ -737,10 +749,12 @@ function RsvpModal({ onClose }: { onClose: () => void }) {
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
-          welcome: choices.welcome,
-          wedding: choices.wedding,
-          brunch: choices.brunch,
-          notes: notes.trim(),
+          attending,
+          welcome: attending ? choices.welcome : false,
+          wedding: attending ? choices.wedding : false,
+          brunch: attending ? choices.brunch : false,
+          notes: attending ? notes.trim() : '',
+          message: attending ? '' : declineMessage.trim(),
         }),
       })
       const data = await response.json().catch(() => ({}))
@@ -808,100 +822,188 @@ function RsvpModal({ onClose }: { onClose: () => void }) {
               {content.rsvp.description}
             </p>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <label>
-                <span className="text-sm">
-                  {content.rsvp.nameLabel}{' '}
-                  <span className="text-[var(--color-earth)]/50">{content.rsvp.nameHint}</span>
-                </span>
-                <input
-                  value={name}
-                  onChange={(event) => setName(event.target.value)}
-                  autoFocus
-                  required
-                  className="mt-2 w-full rounded-xl border border-[var(--color-earth)]/20 bg-white px-4 py-3 outline-none focus:border-[var(--color-fuchsia)]"
-                />
-              </label>
-              <label>
-                <span className="text-sm">{content.rsvp.emailLabel}</span>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  required
-                  className="mt-2 w-full rounded-xl border border-[var(--color-earth)]/20 bg-white px-4 py-3 outline-none focus:border-[var(--color-fuchsia)]"
-                />
-              </label>
-            </div>
+            {step === 1 && (
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <label>
+                  <span className="text-sm">
+                    {content.rsvp.nameLabel}{' '}
+                    <span className="text-[var(--color-earth)]/50">{content.rsvp.nameHint}</span>
+                  </span>
+                  <input
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    autoFocus
+                    required
+                    className="mt-2 w-full rounded-xl border border-[var(--color-earth)]/20 bg-white px-4 py-3 outline-none focus:border-[var(--color-fuchsia)]"
+                  />
+                </label>
+                <label>
+                  <span className="text-sm">{content.rsvp.emailLabel}</span>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    required
+                    className="mt-2 w-full rounded-xl border border-[var(--color-earth)]/20 bg-white px-4 py-3 outline-none focus:border-[var(--color-fuchsia)]"
+                  />
+                </label>
+              </div>
+            )}
 
+            {step === 1 && (
             <fieldset className="mt-8">
-              <legend className="text-sm">{content.rsvp.eventsLegend}</legend>
+              <legend className="text-sm">{content.rsvp.attendanceLegend}</legend>
               <div className="mt-3 space-y-3">
-                {content.rsvp.events.map((item) => {
-                  const checked = choices[item.key]
+                {([
+                  { value: true, label: content.rsvp.attendYesLabel, accent: 'sage' as const },
+                  { value: false, label: content.rsvp.attendNoLabel, accent: 'fuchsia' as const },
+                ]).map((option) => {
+                  const selected = attending === option.value
+                  const bgSelected = option.accent === 'sage'
+                    ? 'border-[var(--color-sage)] bg-[var(--color-sage)] text-white'
+                    : 'border-[var(--color-fuchsia)] bg-[var(--color-fuchsia)] text-white'
+                  const dotSelected = option.accent === 'sage'
+                    ? 'border-white bg-white text-[var(--color-sage)]'
+                    : 'border-white bg-white text-[var(--color-fuchsia)]'
                   return (
                     <label
-                      key={item.key}
-                      className={`flex cursor-pointer items-start gap-4 rounded-2xl border px-5 py-4 transition ${
-                        checked
-                          ? 'border-[var(--color-sage)] bg-[var(--color-sage)] text-white'
-                          : 'border-[var(--color-earth)]/20 bg-white'
+                      key={String(option.value)}
+                      className={`flex cursor-pointer items-center gap-4 rounded-2xl border px-5 py-4 transition ${
+                        selected ? bgSelected : 'border-[var(--color-earth)]/20 bg-white'
                       }`}
                     >
                       <input
-                        type="checkbox"
+                        type="radio"
+                        name="attending"
                         className="sr-only"
-                        checked={checked}
-                        onChange={() => toggle(item.key)}
+                        checked={selected}
+                        onChange={() => setAttending(option.value)}
                       />
                       <span
                         aria-hidden="true"
-                        className={`mt-1 grid size-5 shrink-0 place-items-center rounded border ${
-                          checked
-                            ? 'border-white bg-white text-[var(--color-sage)]'
-                            : 'border-[var(--color-earth)]/40'
+                        className={`grid size-5 shrink-0 place-items-center rounded-full border ${
+                          selected ? dotSelected : 'border-[var(--color-earth)]/40'
                         }`}
                       >
-                        {checked && <Check size={14} strokeWidth={3} />}
+                        {selected && <Check size={14} strokeWidth={3} />}
                       </span>
-                      <span>
-                        <span className="block text-base">{item.label}</span>
-                        <span
-                          className={`mt-1 block text-xs ${checked ? 'text-white/80' : 'text-[var(--color-earth)]/60'}`}
-                        >
-                          {item.date} · {item.location}
-                        </span>
-                      </span>
+                      <span className="text-base">{option.label}</span>
                     </label>
                   )
                 })}
               </div>
             </fieldset>
+            )}
 
-            <label className="mt-6 block">
-              <span className="text-sm">
-                {content.rsvp.notesLabel}{' '}
-                <span className="text-[var(--color-earth)]/50">{content.rsvp.notesOptional}</span>
-              </span>
-              <textarea
-                maxLength={500}
-                rows={3}
-                value={notes}
-                onChange={(event) => setNotes(event.target.value)}
-                className="mt-2 w-full resize-none rounded-xl border border-[var(--color-earth)]/20 bg-white px-4 py-3 outline-none focus:border-[var(--color-fuchsia)]"
-              />
-            </label>
+            {step === 2 && attending === true && (
+              <>
+                <fieldset className="mt-8">
+                  <legend className="text-sm">
+                    {content.rsvp.eventsLegend}{' '}
+                    <span className="text-[var(--color-earth)]/50">{content.rsvp.notesOptional}</span>
+                  </legend>
+                  <div className="mt-3 space-y-3">
+                    {content.rsvp.events.map((item) => {
+                      const checked = choices[item.key]
+                      return (
+                        <label
+                          key={item.key}
+                          className={`flex cursor-pointer items-start gap-4 rounded-2xl border px-5 py-4 transition ${
+                            checked
+                              ? 'border-[var(--color-sage)] bg-[var(--color-sage)] text-white'
+                              : 'border-[var(--color-earth)]/20 bg-white'
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            className="sr-only"
+                            checked={checked}
+                            onChange={() => toggle(item.key)}
+                          />
+                          <span
+                            aria-hidden="true"
+                            className={`mt-1 grid size-5 shrink-0 place-items-center rounded border ${
+                              checked
+                                ? 'border-white bg-white text-[var(--color-sage)]'
+                                : 'border-[var(--color-earth)]/40'
+                            }`}
+                          >
+                            {checked && <Check size={14} strokeWidth={3} />}
+                          </span>
+                          <span>
+                            <span className="block text-base">{item.label}</span>
+                            <span
+                              className={`mt-1 block text-xs ${checked ? 'text-white/80' : 'text-[var(--color-earth)]/60'}`}
+                            >
+                              {item.date} · {item.location}
+                            </span>
+                          </span>
+                        </label>
+                      )
+                    })}
+                  </div>
+                </fieldset>
+
+                <label className="mt-6 block">
+                  <span className="text-sm">
+                    {content.rsvp.notesLabel}{' '}
+                    <span className="text-[var(--color-earth)]/50">{content.rsvp.notesOptional}</span>
+                  </span>
+                  <textarea
+                    maxLength={500}
+                    rows={3}
+                    value={notes}
+                    onChange={(event) => setNotes(event.target.value)}
+                    className="mt-2 w-full resize-none rounded-xl border border-[var(--color-earth)]/20 bg-white px-4 py-3 outline-none focus:border-[var(--color-fuchsia)]"
+                  />
+                </label>
+              </>
+            )}
+
+            {step === 2 && attending === false && (
+              <label className="mt-8 block">
+                <span className="text-sm">
+                  {content.rsvp.declineMessageLabel}{' '}
+                  <span className="text-[var(--color-earth)]/50">{content.rsvp.notesOptional}</span>
+                </span>
+                <textarea
+                  maxLength={500}
+                  rows={4}
+                  value={declineMessage}
+                  onChange={(event) => setDeclineMessage(event.target.value)}
+                  className="mt-2 w-full resize-none rounded-xl border border-[var(--color-earth)]/20 bg-white px-4 py-3 outline-none focus:border-[var(--color-fuchsia)]"
+                />
+              </label>
+            )}
 
             <p className="mt-5 min-h-7 text-sm text-[var(--color-error)]" role="status">
               {message}
             </p>
-            <button
-              disabled={status === 'submitting'}
-              className="primary-button mt-2 disabled:opacity-60"
-            >
-              {status === 'submitting' ? content.rsvp.sendSubmitting : content.rsvp.sendDefault}{' '}
-              <ArrowRight size={17} />
-            </button>
+            <div className="mt-2 flex items-center gap-4">
+              {step === 2 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMessage('')
+                    setStep(1)
+                  }}
+                  className="text-sm text-[var(--color-earth)]/70 underline underline-offset-4 transition hover:text-[var(--color-fuchsia)]"
+                >
+                  {content.rsvp.backLabel}
+                </button>
+              )}
+              <button
+                disabled={status === 'submitting'}
+                className="primary-button disabled:opacity-60"
+              >
+                {step === 1
+                  ? content.rsvp.nextLabel
+                  : status === 'submitting'
+                    ? content.rsvp.sendSubmitting
+                    : content.rsvp.sendDefault}{' '}
+                <ArrowRight size={17} />
+              </button>
+            </div>
           </form>
         )}
       </div>
